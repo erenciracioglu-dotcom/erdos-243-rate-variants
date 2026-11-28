@@ -50,7 +50,8 @@ of this repository was online. Compared with it:
   product estimate behind it stops working at `γ n = (1 + 1/log n)/n`, where `P n / a n` (`P n = ∏ j < n, a j`) grows
   like `n log n` and its increments like `log n`, and it leaves that case undecided. `erdos_243_of_log_rate` proves
   the Sylvester tail in exactly that case: the excess `1/(n log n)` is not summable. The slow-growth clause of
-  PR #6523 allows increments of order `log log`, here they may be of order `log n`; neither statement implies the other.
+  PR #6523 allows increments of order `log log`, here they may be of order `log n`; as bounds on the sequence,
+  neither condition implies the other.
 * As far as we can see the proof idea does not reach `γ n ≤ 1/n + λ/(n log n)` with `λ > 1` (the loss series in the
   last step then converges), so the condition `limsup n * γ n ≤ 1` remains open.
 * Classical results: the case where the numerator never rises (Erdős–Straus 1964; Badea), Duverney (2001) when
