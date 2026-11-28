@@ -2,15 +2,17 @@
 version: "v0.4"
 
 project:
-  name: "Erdős Problem 243: the Sylvester tail under a one-sided logarithmic rate"
+  name: "Erdős Problem 243: the Sylvester tail under one-sided rates with iterated logarithms"
   description: >-
     A partial result on Erdős Problem 243, in number theory (irrationality of reciprocal sums of
     doubly exponential sequences). Let a_0 < a_1 < ... be positive integers with a_n / a_{n-1}^2 -> 1
     whose reciprocal sum is rational. The problem asks whether a_n = a_{n-1}^2 - a_{n-1} + 1 for all
     large n. The formalization proves this under the one-sided hypothesis
-    a_n^2 / a_{n+1} <= 1 + 1/n + 1/(n log n) for all large n; no lower bound on the ratio is assumed.
-    This extends a criterion of W. Cook (2026), which needs a summable excess over 1/n, to a case
-    that his paper leaves undecided. The problem itself remains open.
+    a_n^2 / a_{n+1} <= 1 + 1/n + 1/(n log n) + 1/(n log n log log n) + ... + 1/(n log n ... log_k n)
+    for all large n, for every fixed number k of iterated logarithms; no lower bound on the ratio is
+    assumed. The case k = 1 extends a criterion of W. Cook (2026), which needs a summable excess over
+    1/n, to a case that his paper leaves undecided; the cases k >= 2 continue along the scale of
+    iterated logarithms. The problem itself remains open.
   authors:
     - "Faruk Eren Çıracıoğlu"
   license: "Apache-2.0"
@@ -23,15 +25,17 @@ classification:
 
 sources:
   - title: >-
-      Sylvester tail for Erdős Problem 243 under the one-sided rate
-      a_n^2 / a_{n+1} <= 1 + 1/n + 1/(n log n)
+      Sylvester tail for Erdős Problem 243 under the one-sided rates
+      a_n^2 / a_{n+1} <= 1 + 1/n + 1/(n log n) + ... + 1/(n log n ... log_k n)
     type: original-proof
     relationship: other
     note: >-
-      First presented in this repository (28 November 2026). The statement and the proof were produced by AI
-      models; see automation. The literature search behind the claim that the statement is new was made by an
-      AI model and is limited to the sources listed here; it did not include the discussion threads on
-      erdosproblems.com.
+      First presented in this repository. The statement for every k, with a proof sketch, is in
+      notes/astra_round1.md since the first version (28 November 2026). The case k = 1 was formalized on
+      28 November 2026 and is registered as PALOMAR-2026-11-28-000101; the general case was formalized on
+      29 November 2026. The statements and the proofs were produced by AI models; see automation. The
+      literature search behind the claim that the statements are new was made by an AI model and is limited to
+      the sources listed here; it did not include the discussion threads on erdosproblems.com.
   - title: "Reciprocal Sums and the Sylvester Recurrence (Erdős Problem #243), with its long companion paper"
     authors:
       - "Will Cook"
@@ -42,7 +46,8 @@ sources:
     note: >-
       Closest prior work. Its corollary "an inclusive one-sided 1/n bound" proves the same conclusion under
       a_n^2/a_{n+1} - 1 <= 1/n + K/n^(1+eps), and the paper notes that its product estimate fails for
-      (1 + 1/log n)/n without deciding that case. The recorded theorem covers that case. The proof here uses a
+      (1 + 1/log n)/n without deciding that case. The recorded theorems cover that case (k = 1) and continue
+      beyond it; the case k = 0 is contained in Cook's corollary. The proof here uses a
       bounded-rise lemma that is Cook's theorem "bounded negative part"; the Lean proof of the lemma in this
       repository (S243/Wall.lean) was written before we knew that paper. The first version of this repository
       also contained the rate 1 - 1/n, which is a special case of Cook's corollary and is not claimed.
@@ -91,12 +96,20 @@ sources:
     type: other
     relationship: background
     note: >-
-      The hypotheses ha0, ha1, ha2 and the conclusion of the recorded theorem are those of
-      Erdos243.erdos_243 in that file (Apache-2.0). The recorded theorem was proposed there as a solved variant
+      The hypotheses ha0, ha1, ha2 and the conclusion of the recorded theorems are those of
+      Erdos243.erdos_243 in that file (Apache-2.0). The case k = 1 was proposed there as a solved variant
       in issue 8609.
     license: "Apache-2.0"
 
 related_formalizations:
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000101"
+    relationship: builds-on
+    note: >-
+      Earlier record from this repository (commit 9b5c43b7df397e5d9e30cbfc1f2d47bdbadec4ba, Comparator
+      configuration comparator.json): the case k = 1, Erdos243.sylvester_tail_of_log_rate in Challenge.lean.
+      The theorem recorded with comparator-iterated-log.json contains it. That statement, its proof
+      (S243/LogRate.lean) and its configuration are kept unchanged; the general theorem is proved by a new
+      route (S243/Weight.lean) and does not use S243/LogRate.lean.
   - id: "https://github.com/wcook04/plectis-erdos-lean"
     relationship: independent
     note: >-
@@ -105,11 +118,15 @@ related_formalizations:
 
 status:
   scope: >-
-    Exactly one theorem is recorded: Erdos243.sylvester_tail_of_log_rate in Challenge.lean. It has the
-    hypotheses and the conclusion of Erdős Problem 243 as stated in formal-conjectures, plus the hypothesis that
-    a_n^2 / a_{n+1} <= 1 + 1/n + 1/(n log n) for all large n. Erdős Problem 243 itself is not proved.
-    The library also contains two weaker statements (the rates 1 - 1/n and (n-1) H_{n-1} / (n H_n)) and the
-    supporting lemmas; they are not recorded.
+    There are two Comparator configurations. comparator-iterated-log.json records two theorems of
+    ChallengeIteratedLog.lean: Erdos243.sylvester_tail_of_iterated_log_rate (the rate with k iterated
+    logarithms, for every k) and Erdos243.sylvester_tail_of_log_log_rate (the case k = 2 with the bound
+    written out). comparator.json records Erdos243.sylvester_tail_of_log_rate of Challenge.lean (the case
+    k = 1), registered as PALOMAR-2026-11-28-000101. Each statement has the hypotheses and the conclusion of
+    Erdős Problem 243 as stated in formal-conjectures, plus one hypothesis bounding a_n^2 / a_{n+1} from above
+    for all large n. Erdős Problem 243 itself is not proved. The library also contains the abstract criterion
+    S243.core_weight, two weaker statements (the rates 1 - 1/n and (n-1) H_{n-1} / (n H_n)) and the supporting
+    lemmas; they are not recorded.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -120,11 +137,13 @@ automation:
       models: ["GPT-6.2 Astra (OpenAI)"]
       framework: "command-line client without tools; one prompt per call"
       tool_setup: >-
-        Two research rounds on the problem (free-form mathematics), then eight Lean-writing calls from written
-        proof blueprints, each followed by a bounded repair loop driven by lake build errors. Produced
-        S243/Wall.lean, S243/State.lean, S243/Main.lean and the first version of S243/Harmonic.lean.
+        Three research rounds on the problem (free-form mathematics), and eight Lean-writing calls from written
+        proof blueprints, each followed by a bounded repair loop driven by lake build errors. The first round
+        stated the rate theorem for every number of iterated logarithms with a proof sketch; the third gave
+        explicit loss estimates for two logarithms. The Lean calls produced S243/Wall.lean, S243/State.lean,
+        S243/Main.lean and the first version of S243/Harmonic.lean.
       cost:
-        wall_time: "about 80 minutes of model time"
+        wall_time: "about 95 minutes of model time"
         spend_usd: "subscription-based"
         hardware: "API-only; Lean builds on the maintainer's laptop"
       prompting_notes: "The blueprints and the unedited research answers are in notes/."
@@ -134,10 +153,12 @@ automation:
       tool_setup: >-
         Chose the problem, wrote the proof blueprints and the frozen statements, audited the generated Lean
         (statement checks, scan for macros, notations, instances, axioms), read the literature, wrote the
-        generalisation core_harmonic_shift, S243/LogRate.lean, the port to the module system, Challenge.lean,
-        Solution.lean and this metadata.
+        generalisation core_harmonic_shift, S243/LogRate.lean, the port to the module system, the statement and
+        solution files and this metadata. From the round-1 and round-3 arguments it wrote the abstract criterion
+        S243/Weight.lean and its two applications S243/IterLog.lean and S243/IterLogDepth.lean, with explicit
+        weights in place of recursively defined ones and an induction on the number of logarithms.
       cost:
-        wall_time: "about ten hours of session time"
+        wall_time: "about fourteen hours of session time"
         spend_usd: "subscription-based"
         hardware: "cloud session; Lean builds on the maintainer's laptop"
       prompting_notes: "n/a"
@@ -151,30 +172,51 @@ automation:
 
 fidelity:
   divergences: >-
-    There is no single source statement to diverge from: the recorded theorem is new. Its hypotheses ha0, ha1,
-    ha2 and its conclusion are those of Erdos243.erdos_243 in formal-conjectures, including the encoding of
+    There is no published source statement to diverge from. The hypotheses ha0, ha1, ha2 and the conclusion of
+    the recorded theorems are those of Erdos243.erdos_243 in formal-conjectures, including the encoding of
     "the sum is rational" as summability in the rationals and the use of a (n - 1) with truncated subtraction.
-    Compared with Cook's corollary, the rate bound is indexed by the smaller term a_n, and the bound is
-    1/n + 1/(n log n) instead of 1/n + K/n^(1+eps).
+    Compared with the rate theorem of notes/astra_round1.md, the Lean statement bounds a_n^2 / a_{n+1} from
+    above instead of a_{n+1} / a_n^2 from below and has no O(n^-2) term; that term is absorbed by the next k.
+    The bound is written as a sum over i <= k of 1 / (product over j <= i of the j-fold iterated logarithm of
+    n), the 0-fold iterate being n itself; for small n these expressions can be zero or negative and Lean's
+    conventions apply, which is harmless because the hypothesis concerns large n only. Compared with Cook's
+    corollary, the rate bound is indexed by the smaller term a_n, and the excess over 1/n is not summable.
 
 review:
   status: "agent-reviewed"
   reviewers:
     - "Claude Fable 5.2 (AI model): statement audit and source reading"
   notes: >-
-    No human expert has reviewed the argument. The statement in Challenge.lean was written by hand by the AI
-    lead model and compared with formal-conjectures' erdos_243. An earlier generated file contained a local
+    No human expert has reviewed the argument. The statements in Challenge.lean and ChallengeIteratedLog.lean
+    were written by hand by the AI lead model and compared with formal-conjectures' erdos_243.
+    referee/check_243.lean derives the written-out rates for k = 1 and k = 2 from the general statement, as a
+    check on the reading of the sum over iterated logarithms. An earlier generated file contained a local
     macro that made an ill-typed frozen statement elaborate; the audit found it, the statement was corrected and
     the macro removed (see README.md).
 
 alignment:
   namespace: "Erdos243"
   statements:
-    - source: "Original result of this repository; extends Cook's corollary on an inclusive one-sided 1/n bound"
+    - source: "Original result of this repository (rate theorem of notes/astra_round1.md), every number k of iterated logarithms"
+      lean: "Erdos243.sylvester_tail_of_iterated_log_rate"
+      module: "ChallengeIteratedLog"
+      status: "proved"
+      note: >-
+        Proved in SolutionIteratedLog.lean by S243.erdos_243_of_iterated_log_depth (S243/IterLogDepth.lean),
+        an application of S243.core_weight (S243/Weight.lean) with the weight n log n ... log_{k+1} n.
+    - source: "The case k = 2 of the previous statement, with the bound written out"
+      lean: "Erdos243.sylvester_tail_of_log_log_rate"
+      module: "ChallengeIteratedLog"
+      status: "proved"
+      note: >-
+        Proved in SolutionIteratedLog.lean by S243.erdos_243_of_iterated_log_rate (S243/IterLog.lean), a direct
+        application of S243.core_weight with the weight n log n log log n; it does not use the general theorem.
+    - source: "Original result of this repository; extends Cook's corollary on an inclusive one-sided 1/n bound (k = 1)"
       lean: "Erdos243.sylvester_tail_of_log_rate"
       module: "Challenge"
       status: "proved"
       note: >-
+        Other Comparator configuration (comparator.json), registered as PALOMAR-2026-11-28-000101.
         Proved in Solution.lean by S243.erdos_243_of_log_rate (S243/LogRate.lean), which reduces to
         S243.core_harmonic_shift (S243/Harmonic.lean) with the weight n (H_n - 1) and uses H_n <= 1 + log n.
 

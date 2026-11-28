@@ -1,0 +1,11 @@
+{
+  "challenge_module": "ChallengeIteratedLog",
+  "solution_module": "SolutionIteratedLog",
+  "theorem_names": [
+    "Erdos243.sylvester_tail_of_iterated_log_rate",
+    "Erdos243.sylvester_tail_of_log_log_rate"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

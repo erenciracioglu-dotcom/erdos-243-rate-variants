@@ -1,6 +1,6 @@
 name = "erdos243"
-version = "0.2.0"
-defaultTargets = ["S243", "Challenge", "Solution"]
+version = "0.3.0"
+defaultTargets = ["S243", "Challenge", "Solution", "ChallengeIteratedLog", "SolutionIteratedLog"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -22,3 +22,11 @@ roots = ["Challenge"]
 [[lean_lib]]
 name = "Solution"
 roots = ["Solution"]
+
+[[lean_lib]]
+name = "ChallengeIteratedLog"
+roots = ["ChallengeIteratedLog"]
+
+[[lean_lib]]
+name = "SolutionIteratedLog"
+roots = ["SolutionIteratedLog"]

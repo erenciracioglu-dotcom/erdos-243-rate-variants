@@ -1,3 +1,7 @@
+'referee_statement_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'referee_statement_log_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'referee_depth_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'referee_depth_two' depends on axioms: [propext, Classical.choice, Quot.sound]
 'referee_statement_log' depends on axioms: [propext, Classical.choice, Quot.sound]
 'referee_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
 'referee_statement_harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -6,3 +10,4 @@
 'S243.exists_state' depends on axioms: [propext, Classical.choice, Quot.sound]
 'S243.core_harmonic_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
 'S243.core_harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S243.core_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
