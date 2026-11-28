@@ -4,6 +4,11 @@
 First published 28 November 2026 and revised the same day: the log-rate theorem was added and the prior work of
 Will Cook, which we had missed, is now credited (see "Relation to earlier work"). License: Apache-2.0.
 
+**Registry record:** [PALOMAR-2026-11-28-000101](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000101)
+(version 1, commit `9b5c43b`). The registry rebuilt the project in a sandbox and checked `Solution.lean` against
+`Challenge.lean` with Comparator and the Lean, NanoDa and con-ron kernels. Its automated editorial review found no
+blocking problem. This is a machine check and an automated filter, not peer review.
+
 ## The problem
 Let `a 0 < a 1 < ...` be positive integers with `a n / a (n-1)^2 → 1` and `∑ 1 / a n` rational.
 Erdős and Graham (1980), following Erdős–Straus (1964), asked whether `a n = a (n-1)^2 - a (n-1) + 1` must hold
