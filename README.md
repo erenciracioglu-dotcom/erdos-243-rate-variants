@@ -84,7 +84,11 @@ of this repository was online. Compared with it:
 * Classical results: the case where the numerator never rises (Erdős–Straus 1964; Badea), Duverney (2001) when
   `∑ (a (n+1) / a n ^ 2 - 1)` converges, and Koizumi, arXiv:2504.05933, whose state coordinates are used here and who
   already has a criterion at the rate `1 + o(1/n)`.
-* We could not read the erdosproblems.com discussion threads, so we make no priority claim.
+* The comments on the problem page of erdosproblems.com (eight comments and no proof claim on 29 November 2026)
+  contain Cook's announcement of his results, with the question whether the mechanism behind his bounded-rise
+  theorem can be pushed beyond the growth regimes his papers control, and earlier remarks by Tao and Kovač that
+  point to Koizumi's preprint. They do not contain the rate criteria above; the main theorem is an answer in the
+  direction of Cook's question. We did not search the site's other forum threads, and we make no priority claim.
 
 ## Idea of the proof
 Write the sum as `p/q` and keep the unreduced integer state `D (n+1) = a n * D n`, `C (n+1) = a n * C n - D n`

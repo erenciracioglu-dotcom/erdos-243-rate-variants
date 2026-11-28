@@ -2,8 +2,8 @@ WARNING: Sandbox disabled, this run is not trustworthy.
 Resolving dependencies
 Building ChallengeIteratedLog
 ⚠ [18250/18252] Replayed ChallengeIteratedLog
-warning: ChallengeIteratedLog.lean:97:8: declaration uses `sorry`
-warning: ChallengeIteratedLog.lean:111:8: declaration uses `sorry`
+warning: ChallengeIteratedLog.lean:100:8: declaration uses `sorry`
+warning: ChallengeIteratedLog.lean:114:8: declaration uses `sorry`
 Build completed successfully (18252 jobs).
 Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Erdos243.sylvester_tail_of_iterated_log_rate, Erdos243.sylvester_tail_of_log_log_rate, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ChallengeIteratedLog
 Building SolutionIteratedLog

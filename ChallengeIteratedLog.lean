@@ -63,8 +63,9 @@ PALOMAR-2026-11-28-000101, from this repository (`Challenge.lean`). The theorem 
 `notes/astra_round1.md` of this repository since its first version (28 November 2026).
 The proof uses a bounded-rise lemma that is Cook's theorem on a bounded negative part; it was proved again here.
 The authors of this formalization did not find the theorem below in the literature. The search was made by an
-AI model and covered the sources listed in `formalization.yaml`; it did not include the discussion threads on
-erdosproblems.com. Novelty is therefore not established beyond that search.
+AI model and covered the sources listed in `formalization.yaml` and the comments on the problem page of
+erdosproblems.com as of 29 November 2026 (eight comments, no proof claim). Novelty is not established beyond
+that search.
 
 ## Who may care
 
@@ -74,7 +75,9 @@ a rational sum forces the Sylvester recurrence have been pushed from `γ n ≤ 0
 `1 + o(1/n)` (Koizumi, as reported in Cook's paper), to `limsup n * γ n < 1`, and to `γ n ≤ 1/n` with a summable
 excess (Cook). The theorem below allows the non-summable excess `1/(n log n) + ⋯ + 1/(n log n ⋯ log^[k] n)` for
 every `k`. What remains between these bounds and `λ/(n log n)`, `λ > 1`, is where rounding arguments of this
-kind stop, as far as we can see. The library also contains the abstract criterion `S243.core_weight` behind it.
+kind stop, as far as we can see. On the problem page, Cook asks (11 September 2026) whether the mechanism behind
+his bounded-rise theorem can be pushed beyond the growth regimes that his papers control; the theorem below is an
+answer in that direction. The library also contains the abstract criterion `S243.core_weight` behind it.
 
 ## How it was produced
 

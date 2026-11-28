@@ -35,7 +35,8 @@ sources:
       28 November 2026 and is registered as PALOMAR-2026-11-28-000101; the general case was formalized on
       29 November 2026. The statements and the proofs were produced by AI models; see automation. The
       literature search behind the claim that the statements are new was made by an AI model and is limited to
-      the sources listed here; it did not include the discussion threads on erdosproblems.com.
+      the sources listed here, including the comments on the problem page of erdosproblems.com as of
+      29 November 2026; the other forum threads of that site were not searched.
   - title: "Reciprocal Sums and the Sylvester Recurrence (Erdős Problem #243), with its long companion paper"
     authors:
       - "Will Cook"
@@ -90,7 +91,12 @@ sources:
     id: "https://www.erdosproblems.com/243"
     type: other
     relationship: background
-    note: "Statement of the open problem."
+    note: >-
+      Statement of the open problem. The comments on the page were read on 29 November 2026 in a copy of the page
+      text made by the maintainer of this repository: eight comments and no proof claim. The most recent one
+      (W. Cook, 11 September 2026) announces the results of his papers and asks whether the mechanism behind his
+      bounded-rise theorem can be pushed beyond the growth regimes they control; earlier ones (T. Tao, V. Kovač,
+      September 2025) point to Koizumi's preprint. None of them contains the rate criteria recorded here.
   - title: "formal-conjectures, FormalConjectures/ErdosProblems/243.lean"
     id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/243.lean"
     type: other
