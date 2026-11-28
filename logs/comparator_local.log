@@ -1,0 +1,85 @@
+WARNING: Sandbox disabled, this run is not trustworthy.
+Resolving dependencies
+Building Challenge
+⚠ [18250/18252] Replayed Challenge
+warning: Challenge.lean:86:8: declaration uses `sorry`
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Erdos243.sylvester_tail_of_log_rate, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Solution
+⚠ [18250/18264] Replayed S243.Wall
+warning: S243/Wall.lean:208:36: this tactic is never executed
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: S243/Wall.lean:208:32: Unused tactic linter: `<;>` can be removed.
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: S243/Wall.lean:208:36: Unused tactic linter: `ac_rfl` is never executed.
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [18252/18264] Replayed S243.State
+warning: S243/State.lean:103:30: this tactic is never executed
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: S243/State.lean:103:66: this tactic is never executed
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: S243/State.lean:119:8: this tactic is never executed
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: S243/State.lean:120:8: this tactic is never executed
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: S243/State.lean:121:8: this tactic is never executed
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: S243/State.lean:122:8: this tactic is never executed
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: S243/State.lean:127:34: this tactic is never executed
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: S243/State.lean:137:37: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: S243/State.lean:103:30: Unused tactic linter: `exact Nat.pos_of_ne_zero S.den_nz` is never executed.
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: S243/State.lean:103:66: Unused tactic linter: `exact S.pos` is never executed.
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: S243/State.lean:119:8: Unused tactic linter: `simpa only [mul_comm] using (Rat.mul_den_eq_num S).symm` is never executed.
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: S243/State.lean:120:8: Unused tactic linter: `have heq : (S.num : ℚ) / (S.den : ℚ) = S := Rat.num_div_den S` is never executed.
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: S243/State.lean:121:8: Unused tactic linter: `have hn : (S.den : ℚ) ≠ 0 := by exact_mod_cast hden.ne'` is never executed.
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: S243/State.lean:122:8: Unused tactic linter: `simpa only [mul_comm] using (div_eq_iff hn).mp heq` is never executed.
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: S243/State.lean:127:30: Unused tactic linter: `<;>` can be removed.
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: S243/State.lean:127:34: Unused tactic linter: `ring` is never executed.
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: S243/State.lean:137:37: Unused tactic linter: `<;>` can be replaced with `;`.
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [18254/18264] Replayed S243.Main
+warning: S243/Main.lean:152:31: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: S243/Main.lean:152:31: Unused tactic linter: `<;>` can be replaced with `;`.
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [18256/18264] Replayed S243.Harmonic
+warning: S243/Harmonic.lean:44:34: this tactic is never executed
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: S243/Harmonic.lean:44:30: Unused tactic linter: `<;>` can be removed.
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: S243/Harmonic.lean:44:34: Unused tactic linter: `ring` is never executed.
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: S243/Harmonic.lean:179:15: This simp argument is unused:
+  Nat.cast_add
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.cast_one, Nat.cast_succ, one_div] at hd ⊢
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: S243/Harmonic.lean:179:29: This simp argument is unused:
+  Nat.cast_one
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.cast_add, Nat.cast_succ, one_div] at hd ⊢
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: S243/Harmonic.lean:233:34: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: S243/Harmonic.lean:233:34: Unused tactic linter: `<;>` can be replaced with `;`.
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Erdos243.sylvester_tail_of_log_rate, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+Running con-ron kernel on solution
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 40613 declarations (--verified)
+con-ron kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!

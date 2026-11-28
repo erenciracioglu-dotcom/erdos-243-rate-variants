@@ -1,6 +1,10 @@
-import Mathlib
-import S243.Wall
-import S243.State
+module
+
+public import Mathlib
+public import S243.Wall
+public import S243.State
+
+public section
 
 open Filter
 open scoped Topology
@@ -135,8 +139,8 @@ theorem erdos_243_of_rate (a : ℕ → ℕ) (ha₀ : StrictMono a)
   have hbs : Summable (fun n => (1 : ℚ) / (b n : ℚ)) :=
     (summable_nat_add_iff 2).2 ha₂
   have hblim : Tendsto (fun n => (b (n + 1) : ℝ) / (b n : ℝ) ^ 2) atTop (𝓝 1) := by
-    simpa only [Function.comp_def, b, Nat.cast_pow] using
-      ha₁.comp (tendsto_add_atTop_nat 3)
+    have h := ha₁.comp (tendsto_add_atTop_nat 3)
+    exact h
   have hbrate : ∀ᶠ n : ℕ in atTop, (n + 2) * b n ^ 2 ≤ (n + 2 + 1) * b (n + 1) := by
     filter_upwards [(tendsto_add_atTop_nat 3).eventually ha₃] with n hn
     change (1 - 1 / ((n + 3 : ℕ) : ℝ)) * (a (n + 2) : ℝ) ^ 2 ≤ (a (n + 3) : ℝ) at hn

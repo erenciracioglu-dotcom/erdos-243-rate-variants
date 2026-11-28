@@ -1,0 +1,183 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 243: the Sylvester tail under a one-sided logarithmic rate"
+  description: >-
+    A partial result on Erdős Problem 243, in number theory (irrationality of reciprocal sums of
+    doubly exponential sequences). Let a_0 < a_1 < ... be positive integers with a_n / a_{n-1}^2 -> 1
+    whose reciprocal sum is rational. The problem asks whether a_n = a_{n-1}^2 - a_{n-1} + 1 for all
+    large n. The formalization proves this under the one-sided hypothesis
+    a_n^2 / a_{n+1} <= 1 + 1/n + 1/(n log n) for all large n; no lower bound on the ratio is assumed.
+    This extends a criterion of W. Cook (2026), which needs a summable excess over 1/n, to a case
+    that his paper leaves undecided. The problem itself remains open.
+  authors:
+    - "Faruk Eren Çıracıoğlu"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Faruk Eren Çıracıoğlu"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11J72", "11B37", "40A05"]
+
+sources:
+  - title: >-
+      Sylvester tail for Erdős Problem 243 under the one-sided rate
+      a_n^2 / a_{n+1} <= 1 + 1/n + 1/(n log n)
+    type: original-proof
+    relationship: other
+    note: >-
+      First presented in this repository (28 November 2026). The statement and the proof were produced by AI
+      models; see automation. The literature search behind the claim that the statement is new was made by an
+      AI model and is limited to the sources listed here; it did not include the discussion threads on
+      erdosproblems.com.
+  - title: "Reciprocal Sums and the Sylvester Recurrence (Erdős Problem #243), with its long companion paper"
+    authors:
+      - "Will Cook"
+    id: "https://github.com/wcook04/plectis-erdos/tree/a501de956765730ba4e6c9ad284e6d65855d533a/paper/243"
+    type: paper
+    location: "https://github.com/wcook04/plectis-erdos/blob/a501de956765730ba4e6c9ad284e6d65855d533a/paper/243/erdos-243-reciprocal-tail-rigidity.pdf"
+    relationship: other
+    note: >-
+      Closest prior work. Its corollary "an inclusive one-sided 1/n bound" proves the same conclusion under
+      a_n^2/a_{n+1} - 1 <= 1/n + K/n^(1+eps), and the paper notes that its product estimate fails for
+      (1 + 1/log n)/n without deciding that case. The recorded theorem covers that case. The proof here uses a
+      bounded-rise lemma that is Cook's theorem "bounded negative part"; the Lean proof of the lemma in this
+      repository (S243/Wall.lean) was written before we knew that paper. The first version of this repository
+      also contained the rate 1 - 1/n, which is a special case of Cook's corollary and is not claimed.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Irrationality of the reciprocal sum of doubly exponential sequences"
+    authors:
+      - "Junnosuke Koizumi"
+    id: "arXiv:2504.05933"
+    type: paper
+    location: "https://arxiv.org/abs/2504.05933"
+    relationship: background
+    note: >-
+      Integer tail coordinates (numerator and denominator recurrences) and earlier one-sided criteria.
+      Published as Integers 26 (2026), Paper No. A28.
+    author_endorsement: "not-contacted"
+  - title: "On the irrationality of certain Ahmes series"
+    authors:
+      - "Paul Erdős"
+      - "Ernst G. Straus"
+    id: "J. Indian Math. Soc. (N.S.) 27 (1964), 129-133"
+    type: paper
+    location: "https://users.renyi.hu/~p_erdos/1964-19.pdf"
+    relationship: background
+    note: "Classical criteria for the irrationality of reciprocal sums of rapidly growing integer sequences."
+    author_endorsement: "n/a"
+  - title: "Old and New Problems and Results in Combinatorial Number Theory"
+    authors:
+      - "Paul Erdős"
+      - "Ronald L. Graham"
+    id: "Monogr. Enseign. Math. 28, Geneva, 1980, p. 64"
+    type: book
+    relationship: background
+    note: "Where the problem is posed, according to the problem database and to Cook's paper; not consulted directly."
+    author_endorsement: "n/a"
+  - title: "Erdős Problem 243"
+    contributors:
+      - name: "Thomas Bloom"
+        role: "maintainer of the problem database"
+    id: "https://www.erdosproblems.com/243"
+    type: other
+    relationship: background
+    note: "Statement of the open problem."
+  - title: "formal-conjectures, FormalConjectures/ErdosProblems/243.lean"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/243.lean"
+    type: other
+    relationship: background
+    note: >-
+      The hypotheses ha0, ha1, ha2 and the conclusion of the recorded theorem are those of
+      Erdos243.erdos_243 in that file (Apache-2.0). The recorded theorem was proposed there as a solved variant
+      in issue 8609.
+    license: "Apache-2.0"
+
+related_formalizations:
+  - id: "https://github.com/wcook04/plectis-erdos-lean"
+    relationship: independent
+    note: >-
+      Lean proofs of Cook's results on the same problem, including the bounded negative part theorem and the
+      one-sided 1/n criterion. No code from that repository is used here.
+
+status:
+  scope: >-
+    Exactly one theorem is recorded: Erdos243.sylvester_tail_of_log_rate in Challenge.lean. It has the
+    hypotheses and the conclusion of Erdős Problem 243 as stated in formal-conjectures, plus the hypothesis that
+    a_n^2 / a_{n+1} <= 1 + 1/n + 1/(n log n) for all large n. Erdős Problem 243 itself is not proved.
+    The library also contains two weaker statements (the rates 1 - 1/n and (n-1) H_{n-1} / (n H_n)) and the
+    supporting lemmas; they are not recorded.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.2 Astra (OpenAI)"]
+      framework: "command-line client without tools; one prompt per call"
+      tool_setup: >-
+        Two research rounds on the problem (free-form mathematics), then eight Lean-writing calls from written
+        proof blueprints, each followed by a bounded repair loop driven by lake build errors. Produced
+        S243/Wall.lean, S243/State.lean, S243/Main.lean and the first version of S243/Harmonic.lean.
+      cost:
+        wall_time: "about 80 minutes of model time"
+        spend_usd: "subscription-based"
+        hardware: "API-only; Lean builds on the maintainer's laptop"
+      prompting_notes: "The blueprints and the unedited research answers are in notes/."
+    - method: "agent"
+      models: ["Claude Fable 5.2 (Anthropic)"]
+      framework: "chat session with remote access to the maintainer's computer"
+      tool_setup: >-
+        Chose the problem, wrote the proof blueprints and the frozen statements, audited the generated Lean
+        (statement checks, scan for macros, notations, instances, axioms), read the literature, wrote the
+        generalisation core_harmonic_shift, S243/LogRate.lean, the port to the module system, Challenge.lean,
+        Solution.lean and this metadata.
+      cost:
+        wall_time: "about ten hours of session time"
+        spend_usd: "subscription-based"
+        hardware: "cloud session; Lean builds on the maintainer's laptop"
+      prompting_notes: "n/a"
+  spend_usd: "subscription-based"
+  notes: >-
+    All mathematical ideas, all Lean code and the literature account were produced by the two AI models above.
+    The human maintainer initiated and supervised the project, approved each publication step and ran all builds
+    on his own machine. He is an engineer, not a mathematician, and did not review the mathematics.
+    Correctness rests on the Lean kernel; the novelty claim rests on the limited literature search described
+    under sources.
+
+fidelity:
+  divergences: >-
+    There is no single source statement to diverge from: the recorded theorem is new. Its hypotheses ha0, ha1,
+    ha2 and its conclusion are those of Erdos243.erdos_243 in formal-conjectures, including the encoding of
+    "the sum is rational" as summability in the rationals and the use of a (n - 1) with truncated subtraction.
+    Compared with Cook's corollary, the rate bound is indexed by the smaller term a_n, and the bound is
+    1/n + 1/(n log n) instead of 1/n + K/n^(1+eps).
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Fable 5.2 (AI model): statement audit and source reading"
+  notes: >-
+    No human expert has reviewed the argument. The statement in Challenge.lean was written by hand by the AI
+    lead model and compared with formal-conjectures' erdos_243. An earlier generated file contained a local
+    macro that made an ill-typed frozen statement elaborate; the audit found it, the statement was corrected and
+    the macro removed (see README.md).
+
+alignment:
+  namespace: "Erdos243"
+  statements:
+    - source: "Original result of this repository; extends Cook's corollary on an inclusive one-sided 1/n bound"
+      lean: "Erdos243.sylvester_tail_of_log_rate"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        Proved in Solution.lean by S243.erdos_243_of_log_rate (S243/LogRate.lean), which reduces to
+        S243.core_harmonic_shift (S243/Harmonic.lean) with the weight n (H_n - 1) and uses H_n <= 1 + log n.
+
+acknowledgements: >-
+  Mathlib and the Lean 4 developers; the formal-conjectures project for the formal statement of the problem;
+  Will Cook's papers, which identified the case treated here; the Palomar template.

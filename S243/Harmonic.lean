@@ -1,5 +1,9 @@
-import Mathlib
-import S243.Main
+module
+
+public import Mathlib
+public import S243.Main
+
+public section
 
 open Filter
 open scoped Topology
@@ -411,8 +415,8 @@ theorem erdos_243_of_harmonic_rate (a : ℕ → ℕ) (ha₀ : StrictMono a)
   have hbs : Summable (fun n => (1 : ℚ) / (b n : ℚ)) :=
     (summable_nat_add_iff 2).2 ha₂
   have hblim : Tendsto (fun n => (b (n + 1) : ℝ) / (b n : ℝ) ^ 2) atTop (𝓝 1) := by
-    simpa only [Function.comp_def, b, Nat.cast_pow] using
-      ha₁.comp (tendsto_add_atTop_nat 3)
+    have h := ha₁.comp (tendsto_add_atTop_nat 3)
+    exact h
   have hbrate : ∀ᶠ n : ℕ in atTop,
       ((n + 2 : ℕ) : ℚ) * harmonic (n + 2) * (b n : ℚ) ^ 2 ≤
         ((n + 2 + 1 : ℕ) : ℚ) * harmonic (n + 2 + 1) * (b (n + 1) : ℚ) := by

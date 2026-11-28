@@ -1,13 +1,15 @@
-import S243.Main
-import S243.Harmonic
-import S243.LogRate
+module
+
+public import S243
+
+public section
 
 /-!
-Referee for the Erdős #243 rate variants.
-The statements below are written by hand: each is formal-conjectures' `Erdos243.erdos_243`
-(pinned copy in `FormalConjectures/ErdosProblems/243.lean`) with one extra hypothesis `ha₃`.
-If this file compiles, the theorems in `S243` prove exactly these statements,
-and `#print axioms` shows what they depend on.
+Referee for the Erdős #243 rate variants (kept from the first version of the repository).
+The statements below are written by hand: each is formal-conjectures' `Erdos243.erdos_243` with one extra
+hypothesis `ha₃`. If this file compiles, the theorems in `S243` prove exactly these statements, and
+`#print axioms` shows what they depend on. The registered statement is checked independently by
+`lake comparator` (`Challenge.lean` against `Solution.lean`).
 -/
 
 open Filter

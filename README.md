@@ -88,11 +88,18 @@ One generated file initially contained a local macro that made an ill-typed froz
 the audit caught it, the signature was corrected (`∀ᶠ n : ℕ in atTop`) and the macro removed.
 
 ## Checking it yourself
-Lean `v4.27.0`, Mathlib `v4.27.0`. The five files only import Mathlib and each other.
-`lake build`, then `lake env lean referee/check_243.lean` should print, for `referee_statement_log`,
-`referee_statement` and `referee_statement_harmonic`:
-`depends on axioms: [propext, Classical.choice, Quot.sound]`.
-The referee file restates the theorems by hand, so it also checks that the statements are the ones shown above.
+Lean `v4.36.0`, Mathlib `v4.36.0`; every Lean file uses the module system. The library files only import Mathlib
+and each other.
+
+* `lake exe cache get`, then `lake build` builds the library, `Challenge.lean` and `Solution.lean`.
+* `Challenge.lean` is the statement to audit: one theorem, `Erdos243.sylvester_tail_of_log_rate`, with `sorry`.
+  `Solution.lean` proves the same statement from the library. On Linux, `bash scripts/verify-comparator.sh` runs
+  `lake comparator`, which checks that the two statements agree and that the proof uses only
+  `propext`, `Quot.sound` and `Classical.choice` (it needs `bwrap`).
+* `lake env lean referee/check_243.lean` restates the three rate theorems by hand and prints their axioms; each
+  line should end with `[propext, Classical.choice, Quot.sound]`.
+
+The first version of this repository (Lean `v4.27.0`, without the module system) is commit `f98bf98`.
 
 ## Notes that are not formalized
 `notes/astra_round1.md` and `notes/astra_round2.md` are the unedited answers of the two research rounds. They were
@@ -104,5 +111,8 @@ bounded reduced rise. `notes/blueprint_*.md` are the proof plans given to the mo
 (the frozen signature in `blueprint_main.md` is the ill-typed first version).
 
 ## Layout
-`S243/` Lean sources, `referee/check_243.lean` hand-written statements and axiom check, `logs/` referee output.
-Standalone Lake project: `lake exe cache get` (optional), `lake build`, `lake env lean referee/check_243.lean`.
+`S243/` Lean library (`Wall`, `State`, `Main`, `Harmonic`, `LogRate`), `Challenge.lean` and `Solution.lean` the
+statement and its proof in the form used by the [Palomar registry](https://palomar-registry.org/),
+`comparator.json` and `formalization.yaml` the matching configuration and metadata, `referee/` the hand-written
+statements and axiom check, `logs/` referee output, `notes/` unformalized material, `scripts/` checks taken from
+the Palomar template.
