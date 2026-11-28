@@ -1,32 +1,62 @@
-# Erdős Problem 243: two Lean-verified one-sided rate variants
+# Erdős Problem 243: a Lean-verified one-sided rate criterion, up to `(1 + 1/log n)/n`
 
-**Status: partial results. This does not settle Erdős Problem 243.**
-Published 28 November 2026. License: Apache-2.0.
+**Status: a partial result. This does not settle Erdős Problem 243.**
+First published 28 November 2026 and revised the same day: the log-rate theorem was added and the prior work of
+Will Cook, which we had missed, is now credited (see "Relation to earlier work"). License: Apache-2.0.
 
 ## The problem
 Let `a 0 < a 1 < ...` be positive integers with `a n / a (n-1)^2 → 1` and `∑ 1 / a n` rational.
-Erdős and Straus (1964) asked whether `a n = a (n-1)^2 - a (n-1) + 1` must hold for all large `n`
-(a "Sylvester tail"). See <https://www.erdosproblems.com/243>.
+Erdős and Graham (1980), following Erdős–Straus (1964), asked whether `a n = a (n-1)^2 - a (n-1) + 1` must hold
+for all large `n` (a "Sylvester tail"). See <https://www.erdosproblems.com/243>.
 
-## What is proved here (Lean 4, no `sorry`, standard axioms only)
-Both theorems have exactly the hypotheses of `Erdos243.erdos_243` in
-[formal-conjectures](https://github.com/google-deepmind/formal-conjectures) plus one extra hypothesis `ha₃`,
-and the same conclusion.
-
-1. `S243.erdos_243_of_rate` — extra hypothesis: eventually `(1 - 1/n) * a (n-1)^2 ≤ a n`.
-2. `S243.erdos_243_of_harmonic_rate` — extra hypothesis: eventually
-   `(n-1) * H (n-1) * a (n-1)^2 ≤ n * H n * a n`, where `H n` is the n-th harmonic number; i.e.
-   `a n / a (n-1)^2 ≥ 1 - 1/n - (n-1) / (n^2 * H n)`. This hypothesis is weaker than the one in (1).
+## Main theorem (Lean 4, no `sorry`, standard axioms only)
+Write `γ n = a n ^ 2 / a (n + 1) - 1`. A Sylvester tail has `γ n ≈ 1 / a n`, which is doubly exponentially small.
+The theorem says that a rational sum forces a Sylvester tail as soon as `γ n ≤ (1 + 1/log n)/n` for all large `n`.
+No lower bound on `γ n` is assumed.
 
 ```lean
-theorem erdos_243_of_harmonic_rate (a : ℕ → ℕ) (ha₀ : StrictMono a)
+theorem S243.erdos_243_of_log_rate (a : ℕ → ℕ) (ha₀ : StrictMono a)
     (ha₁ : Tendsto (fun n ↦ (a n : ℝ) / a (n - 1) ^ 2) atTop (𝓝 1))
     (ha₂ : Summable ((1 : ℚ) / a ·))
     (ha₃ : ∀ᶠ n : ℕ in atTop,
-      ((n - 1 : ℕ) : ℚ) * harmonic (n - 1) * (a (n - 1) : ℚ) ^ 2 ≤
-        (n : ℚ) * harmonic n * (a n : ℚ)) :
+      (a n : ℝ) ^ 2 / (a (n + 1) : ℝ) ≤ 1 + 1 / (n : ℝ) + 1 / ((n : ℝ) * Real.log n)) :
     ∀ᶠ n in atTop, a n = a (n - 1) ^ 2 - a (n - 1) + 1
 ```
+
+`ha₀`, `ha₁`, `ha₂` and the conclusion are exactly those of `Erdos243.erdos_243` in
+[formal-conjectures](https://github.com/google-deepmind/formal-conjectures); `ha₃` is the only extra hypothesis.
+For instance, for a large enough seed the sequence `a (n+1) = ⌈a n ^ 2 / (1 + 1/n + 1/(n log n))⌉` satisfies the
+hypotheses and is not eventually Sylvester, so its reciprocal sum is irrational.
+
+Two weaker statements from the first version of this repository are kept:
+`S243.erdos_243_of_rate` (eventually `(1 - 1/n) * a (n-1)^2 ≤ a n`) and `S243.erdos_243_of_harmonic_rate`
+(eventually `(n-1) * H (n-1) * a (n-1)^2 ≤ n * H n * a n`, `H` the harmonic numbers). Both hypotheses imply `ha₃`
+by a short computation (`1/(1 - 1/(n+1)) = 1 + 1/n` and `H n ≥ log n`), so the main theorem contains them.
+
+## Relation to earlier work (what is new here and what is not)
+The reference for this circle of ideas is Will Cook, *Reciprocal Sums and the Sylvester Recurrence* (September 2026)
+and its long companion paper, with Lean proofs:
+[papers](https://github.com/wcook04/plectis-erdos/tree/a501de956765730ba4e6c9ad284e6d65855d533a/paper/243),
+[Lean](https://github.com/wcook04/plectis-erdos-lean), formal-conjectures PRs
+[#6523](https://github.com/google-deepmind/formal-conjectures/pull/6523) and
+[#7290](https://github.com/google-deepmind/formal-conjectures/pull/7290). We found it only after the first version
+of this repository was online. Compared with it:
+
+* **Not new.** The bounded-rise lemma of `Wall.lean` is Cook's theorem on a bounded negative part (also
+  formal-conjectures issue #5291). `erdos_243_of_rate` is a special case of his corollary on an inclusive one-sided
+  `1/n` bound, which proves the Sylvester tail under `γ n ≤ 1/n + K / n^(1+ε)`. These parts of the repository are an
+  independent rediscovery and a second Lean proof, nothing more.
+* **New, as far as we can tell.** Cook's corollary needs a summable excess over `1/n`. His paper points out that the
+  product estimate behind it stops working at `γ n = (1 + 1/log n)/n`, where `P n / a n` (`P n = ∏ j < n, a j`) grows
+  like `n log n` and its increments like `log n`, and it leaves that case undecided. `erdos_243_of_log_rate` proves
+  the Sylvester tail in exactly that case: the excess `1/(n log n)` is not summable. The slow-growth clause of
+  PR #6523 allows increments of order `log log`, here they may be of order `log n`; neither statement implies the other.
+* As far as we can see the proof idea does not reach `γ n ≤ 1/n + λ/(n log n)` with `λ > 1` (the loss series in the
+  last step then converges), so the condition `limsup n * γ n ≤ 1` remains open.
+* Classical results: the case where the numerator never rises (Erdős–Straus 1964; Badea), Duverney (2001) when
+  `∑ (a (n+1) / a n ^ 2 - 1)` converges, and Koizumi, arXiv:2504.05933, whose state coordinates are used here and who
+  already has a criterion at the rate `1 + o(1/n)`.
+* We could not read the erdosproblems.com discussion threads, so we make no priority claim.
 
 ## Idea of the proof
 Write the sum as `p/q` and keep the unreduced integer state `D (n+1) = a n * D n`, `C (n+1) = a n * C n - D n`
@@ -38,41 +68,39 @@ Write the sum as `p/q` and keep the unreduced integer state `D (n+1) = a n * D n
 * `State.lean`: construction of `C`, `D` from a rational sum, positivity, and the bound
   `C (n+1) * a (n+1) ≤ C n * a n ^ 2` for large `n` (geometric tail estimate).
 * `Main.lean`: under the rate `1 - 1/n`, `C n / n` is non-increasing, hence the rise is bounded; conclude.
-* `Harmonic.lean`: with the weight `w n = n * H n`, `θ n = C n / w n` is non-increasing. Either `θ` drops below 1
-  at some point, and then `C n ≤ K * n` with `K < H n` is invariant and the rise is bounded; or `θ ≥ 1` for ever,
-  and then each time `θ n * (H n + 1)` crosses a window `[K + 1/4, K + 3/4]` the integrality of the rise costs
-  `θ` at least `1 / (16 Θ (K+1))`, which sums to infinity.
-
-## Relation to earlier work (please check before citing this as new)
-* The case where the numerator never rises is classical (Erdős–Straus 1964; Badea). Duverney (2001) proved the
-  conjecture when `∑ (a (n+1) / a n ^ 2 - 1)` converges.
-* The bounded-rise mechanism of `Wall.lean` is **not ours**: a note in the erdosproblems.com discussion thread for
-  problem 243 and formal-conjectures issue #5291 (5 September 2026) describe the same statement.
-  Theorem 1 is a corollary of it, stated in terms of the sequence only.
-* Theorem 2 allows unbounded rises (of order `log n`). We have not found it stated elsewhere, but we could not read
-  the whole discussion thread, so we make no priority claim.
-* State coordinates as in Koizumi, arXiv:2504.05933.
+* `Harmonic.lean` (`core_harmonic_shift`): with the weight `w n = n * (H n + β)`, `β` any constant,
+  `θ n = C n / w n` is non-increasing. Either `θ` drops below 1 at some point, and then `C n ≤ K * n` with
+  `K < H n + β` is invariant and the rise is bounded; or `θ ≥ 1` for ever, and then each time `θ n * (H n + β + 1)`
+  crosses a window `[K + 1/4, K + 3/4]` the integrality of the rise costs `θ` at least `1 / (16 Θ (K+1))`,
+  which sums to infinity.
+* `LogRate.lean`: the case `β = -1`. Since `H n ≤ 1 + log n`, the rate `1 + 1/n + 1/(n log n)` is at most
+  `w (n+1) / w n` for `w n = n * (H n - 1)`.
 
 ## How it was made
-Mathematics and Lean code: GPT-6.2 Astra (OpenAI), prompted through a command-line client, in two research rounds and
-eight Lean-writing calls. Problem choice, reformulation, proof blueprints, statement design, audit of the generated
-files and referee: Claude Fable 5.2 (Anthropic). Everything was compiled on the PC of
-Faruk Eren Çıracıoğlu (Independent Researcher, Türkiye), who initiated and supervised the project.
+Wall, State, Main and the first version of Harmonic: mathematics and Lean code by GPT-6.2 Astra (OpenAI), prompted
+through a command-line client in two research rounds and eight Lean-writing calls, from proof blueprints written by
+Claude Fable 5.2 (Anthropic), which also chose the problem, designed the statements, audited the generated files and
+wrote the referee. The shift `β` in `core_harmonic_shift` and `LogRate.lean` were written by Claude after reading
+Cook's paper. Everything was compiled on the PC of Faruk Eren Çıracıoğlu (Independent Researcher, Türkiye),
+who initiated and supervised the project.
 One generated file initially contained a local macro that made an ill-typed frozen signature elaborate;
 the audit caught it, the signature was corrected (`∀ᶠ n : ℕ in atTop`) and the macro removed.
 
 ## Checking it yourself
-Lean `v4.27.0`, Mathlib `v4.27.0`. The four files only import Mathlib and each other.
-`lake build S243.Harmonic`, then `lake env lean referee/check_243.lean` should print, for both
+Lean `v4.27.0`, Mathlib `v4.27.0`. The five files only import Mathlib and each other.
+`lake build`, then `lake env lean referee/check_243.lean` should print, for `referee_statement_log`,
 `referee_statement` and `referee_statement_harmonic`:
 `depends on axioms: [propext, Classical.choice, Quot.sound]`.
+The referee file restates the theorems by hand, so it also checks that the statements are the ones shown above.
 
 ## Notes that are not formalized
-`notes/astra_round1.md` and `notes/astra_round2.md` are the unedited answers of the two research rounds. They contain
-further partial results that were checked by reading only, not by Lean: a rate theorem with iterated logarithms,
-a "rise at most 2" criterion, a smooth-rate irrationality theorem (`a (n+1) / a n ^ 2 = 1 - C/n + o(n^(-C))`), and a
-structural constraint on counterexamples with bounded reduced rise. `notes/blueprint_*.md` are the proof plans given
-to the model for the Lean files (the frozen signature in `blueprint_main.md` is the ill-typed first version).
+`notes/astra_round1.md` and `notes/astra_round2.md` are the unedited answers of the two research rounds. They were
+checked by reading only, not by Lean, and they were written before we knew Cook's papers: their smooth-rate
+irrationality statement (`a (n+1) / a n ^ 2 = 1 - C/n + o(n^(-C))`, `C > 1` not an integer) is his nonintegral
+regular-rate theorem (PR #7290), and their "rise at most 2" criterion is close to his record-increment criteria.
+They also contain a rate statement with iterated logarithms and a structural constraint on counterexamples with
+bounded reduced rise. `notes/blueprint_*.md` are the proof plans given to the model for the Lean files
+(the frozen signature in `blueprint_main.md` is the ill-typed first version).
 
 ## Layout
 `S243/` Lean sources, `referee/check_243.lean` hand-written statements and axiom check, `logs/` referee output.

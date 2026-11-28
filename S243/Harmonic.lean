@@ -189,19 +189,21 @@ private theorem hh_cross (t x : ℕ → ℚ) (A : ℚ) (N : ℕ)
     mul_nonneg (by positivity) (ht _ (spec k).1)
   linarith only [hj, h₁, h₂, h₃]
 
-theorem core_harmonic (b : ℕ → ℕ) (hb2 : ∀ n, 2 ≤ b n) (hmono : StrictMono b)
+/-- Core statement with the weight `w n = (n + c) * (H (n + c) + β)`: the harmonic number may be
+shifted by any constant `β`, as long as `H c + β ≥ 1`. -/
+theorem core_harmonic_shift (b : ℕ → ℕ) (hb2 : ∀ n, 2 ≤ b n) (hmono : StrictMono b)
     (hsum : Summable (fun n => (1 : ℚ) / (b n : ℚ)))
     (hlim : Tendsto (fun n => (b (n + 1) : ℝ) / (b n : ℝ) ^ 2) atTop (𝓝 1))
-    (c : ℕ) (hc : 1 ≤ c)
+    (c : ℕ) (hc : 1 ≤ c) (β : ℚ) (hβ : 1 ≤ harmonic c + β)
     (hrate : ∀ᶠ n : ℕ in atTop,
-      ((n + c : ℕ) : ℚ) * harmonic (n + c) * (b n : ℚ) ^ 2 ≤
-        ((n + c + 1 : ℕ) : ℚ) * harmonic (n + c + 1) * (b (n + 1) : ℚ)) :
+      ((n + c : ℕ) : ℚ) * (harmonic (n + c) + β) * (b n : ℚ) ^ 2 ≤
+        ((n + c + 1 : ℕ) : ℚ) * (harmonic (n + c + 1) + β) * (b (n + 1) : ℚ)) :
     ∀ᶠ n in atTop, b (n + 1) = b n ^ 2 - b n + 1 := by
   classical
   obtain ⟨C, D, hD, hC, hCpos, hU⟩ := exists_state b hb2 hmono hsum hlim
   obtain ⟨N, hN⟩ := eventually_atTop.1 (hU.and hrate)
   let u (n : ℕ) : ℚ := ((n + c : ℕ) : ℚ)
-  let H (n : ℕ) := harmonic (n + c)
+  let H (n : ℕ) := harmonic (n + c) + β
   let w (n : ℕ) := u n * H n
   let t (n : ℕ) := (C n : ℚ) / w n
   let x (n : ℕ) := t n * (H n + 1)
@@ -210,7 +212,9 @@ theorem core_harmonic (b : ℕ → ℕ) (hb2 : ∀ n, 2 ≤ b n) (hmono : Strict
     exact_mod_cast (show 1 ≤ n + c by omega)
   have hu' (n : ℕ) : 0 < u n + 1 := by linarith [hu n]
   have hH (n : ℕ) : 1 ≤ H n := by
-    simpa only [hh_one] using hh_mono (show 1 ≤ n + c by omega)
+    have h := hh_mono (show c ≤ n + c by omega)
+    dsimp only [H]
+    linarith only [h, hβ]
   have hw (n : ℕ) : 0 < w n := mul_pos (by linarith [hu n]) (by linarith [hH n])
   have htpos (n : ℕ) : 0 ≤ t n := div_nonneg (Nat.cast_nonneg _) (hw n).le
   have hus (n : ℕ) : u (n + 1) = u n + 1 := by dsimp [u]; push_cast; ring
@@ -218,6 +222,7 @@ theorem core_harmonic (b : ℕ → ℕ) (hb2 : ∀ n, 2 ≤ b n) (hmono : Strict
     dsimp only [H, u]
     rw [show n + 1 + c = n + c + 1 by omega, harmonic_succ]
     simp only [Nat.cast_add, Nat.cast_one, one_div]
+    ring
   have hws (n : ℕ) : w (n + 1) = w n + (H n + 1) := by
     dsimp only [w]
     rw [hus, hHs]
@@ -281,12 +286,14 @@ theorem core_harmonic (b : ℕ → ℕ) (hb2 : ∀ n, 2 ≤ b n) (hmono : Strict
         (show 0 ≤ H n + 1 by linarith [hH n])
     apply hh_cross t x A P hA (fun n _ => htpos n)
     · intro z
-      obtain ⟨j, hj⟩ := hh_large z
+      obtain ⟨j, hj⟩ := hh_large (z - β)
       let n := max P j
       have hn : P ≤ n := le_max_left _ _
       have hjn : j ≤ n := le_max_right _ _
       have hh := hh_mono (show j ≤ n + c by omega)
-      change harmonic j ≤ H n at hh
+      have hh' : harmonic j + β ≤ H n := by
+        change harmonic j + β ≤ harmonic (n + c) + β
+        linarith only [hh]
       exact ⟨n, hn, by linarith [lower n (hPN.trans hn)]⟩
     · intro n hn
       linarith [dx n (hPN.trans hn), small n hn]
@@ -364,6 +371,21 @@ theorem core_harmonic (b : ℕ → ℕ) (hb2 : ∀ n, 2 ≤ b n) (hmono : Strict
     · exact False.elim ((mul_lt_mul_of_pos_right h (hCpos n)).ne hh.symm)
   have hp := hb2 (n + 1)
   omega
+
+/-- The unshifted case `β = 0` of `core_harmonic_shift`. -/
+theorem core_harmonic (b : ℕ → ℕ) (hb2 : ∀ n, 2 ≤ b n) (hmono : StrictMono b)
+    (hsum : Summable (fun n => (1 : ℚ) / (b n : ℚ)))
+    (hlim : Tendsto (fun n => (b (n + 1) : ℝ) / (b n : ℝ) ^ 2) atTop (𝓝 1))
+    (c : ℕ) (hc : 1 ≤ c)
+    (hrate : ∀ᶠ n : ℕ in atTop,
+      ((n + c : ℕ) : ℚ) * harmonic (n + c) * (b n : ℚ) ^ 2 ≤
+        ((n + c + 1 : ℕ) : ℚ) * harmonic (n + c + 1) * (b (n + 1) : ℚ)) :
+    ∀ᶠ n in atTop, b (n + 1) = b n ^ 2 - b n + 1 := by
+  refine core_harmonic_shift b hb2 hmono hsum hlim c hc 0 ?_ ?_
+  · have h := hh_mono hc
+    rw [hh_one] at h
+    linarith only [h]
+  · simpa only [add_zero] using hrate
 
 /-- Erdős problem 243 under the one-sided rate condition
 `a n / a (n-1)^2 ≥ ((n-1) * H (n-1)) / (n * H n) = 1 - 1/n - (n-1)/(n^2 * H n)`,
