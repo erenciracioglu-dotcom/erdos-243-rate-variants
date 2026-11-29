@@ -5,11 +5,17 @@ First published 28 November 2026. Revised the same day (the log-rate theorem was
 Will Cook, which we had missed, is now credited) and on 29 November 2026 (the rate with any fixed number of
 iterated logarithms was added). License: Apache-2.0.
 
-**Registry record:** [PALOMAR-2026-11-28-000101](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000101)
-(version 1, commit `9b5c43b`) records the case of one logarithm, `Erdos243.sylvester_tail_of_log_rate`. The registry
-rebuilt the project in a sandbox and checked `Solution.lean` against `Challenge.lean` with Comparator and the Lean,
-NanoDa and con-ron kernels. Its automated editorial review found no blocking problem. This is a machine check and
-an automated filter, not peer review. The theorem for every number of logarithms (below) is not registered yet.
+**Registry records:**
+[PALOMAR-2026-11-29-000052](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000052)
+(version 1, commit `cec4497`) records the theorem for every number of iterated logarithms,
+`Erdos243.sylvester_tail_of_iterated_log_rate`, and its written-out case of two logarithms
+(`ChallengeIteratedLog.lean`, `SolutionIteratedLog.lean`, `comparator-iterated-log.json`).
+[PALOMAR-2026-11-28-000101](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000101)
+(version 1, commit `9b5c43b`) records the case of one logarithm, `Erdos243.sylvester_tail_of_log_rate`
+(`Challenge.lean`, `Solution.lean`, `comparator.json`). Before a record can be registered, the registry rebuilds the
+project in a sandbox and checks the solution file against the challenge file with Comparator and the Lean, NanoDa and
+con-ron kernels; an automated editorial review follows. This is a machine check and an automated filter, not peer
+review.
 
 ## The problem
 Let `a 0 < a 1 < ...` be positive integers with `a n / a (n-1)^2 → 1` and `∑ 1 / a n` rational.
@@ -44,8 +50,8 @@ the hypotheses and is not eventually Sylvester, so its reciprocal sum is irratio
 
 Special cases with the bound written out:
 
-* `S243.erdos_243_of_log_rate` (`k = 1`): `a n ^ 2 / a (n + 1) ≤ 1 + 1/n + 1/(n log n)`. This is the registered
-  statement.
+* `S243.erdos_243_of_log_rate` (`k = 1`): `a n ^ 2 / a (n + 1) ≤ 1 + 1/n + 1/(n log n)`. This is the statement
+  of the first registry record.
 * `S243.erdos_243_of_iterated_log_rate` (`k = 2`):
   `a n ^ 2 / a (n + 1) ≤ 1 + 1/n + 1/(n log n) + 1/(n log n log log n)`. It is proved directly, without the
   general theorem.
@@ -119,7 +125,8 @@ Write the sum as `p/q` and keep the unreduced integer state `D (n+1) = a n * D n
   The cost of the window `K` is `16 (k+1) (K+1) ∏_{1 ≤ i ≤ k} log^[i] (2 (k+1) (K+2) + c)`, and the divergence comes
   from the increment bound `log^[k+1] z' - log^[k+1] z ≤ (z' - z) / ∏_{i ≤ k} log^[i] z`.
 * `Main.lean`, `Harmonic.lean`, `LogRate.lean`: the earlier route to `k = 1` (weights `n` and `n * (H n + β)`,
-  rational arithmetic, `H n ≤ 1 + log n`). It is kept because the registered statement is proved this way.
+  rational arithmetic, `H n ≤ 1 + log n`). It is kept because the statement of the first registry record is proved
+  this way.
 
 ## How it was made
 Wall, State, Main and the first version of Harmonic: mathematics and Lean code by GPT-6.2 Astra (OpenAI), prompted
@@ -143,7 +150,7 @@ and each other.
 * There are two statement files to audit, each with `sorry`, and each with a proof file and a Comparator
   configuration: `ChallengeIteratedLog.lean` / `SolutionIteratedLog.lean` / `comparator-iterated-log.json` (the
   theorem for every `k` and the case `k = 2` written out), and `Challenge.lean` / `Solution.lean` /
-  `comparator.json` (the registered case `k = 1`). `lake comparator --config <file>` checks that the statements
+  `comparator.json` (the case `k = 1`). `lake comparator --config <file>` checks that the statements
   agree and that the proofs use only `propext`, `Quot.sound` and `Classical.choice`. On Linux,
   `bash scripts/verify-comparator.sh comparator-iterated-log.json` does this the way the registry does, with the
   NanoDa and con-ron kernels (it needs `bwrap`; without an argument it checks `comparator.json`).
